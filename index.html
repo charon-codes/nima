@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strato — oggetti stampati in 3D</title>
+<meta name="claude:search" content="Negozio online in italiano di oggetti stampati in 3D: espositori NFC per locali, lampade e vasi di design, regali personalizzati, accessori per il caffè e per bici e Vespa. Si sfogliano i prodotti per categoria, si aggiunge una personalizzazione, si mette nel carrello e si prepara un riepilogo d'ordine da copiare. Ha l'aspetto di un piccolo e-commerce artigianale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1311);--ink:light-dark(#151515,#eef2ef);--mut:light-dark(#5a5f5c,#a6b0aa);--g:#007a3d;--gd:#005c2e;--r:#d5232c;--pan:light-dark(#f2f5f3,#17201b);--line:light-dark(#dfe5e1,#2a342e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+.w{max-width:1200px;margin:auto;padding:0 20px}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 18px;font-weight:600}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:16px;height:64px}
+.logo{font-weight:800;font-size:24px;color:var(--ink);text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo i{width:22px;height:22px;background:repeating-linear-gradient(0deg,var(--g) 0 4px,transparent 4px 6px);border-radius:4px}
+.top nav{display:flex;gap:18px;margin-inline-start:auto}
+.top nav a{color:var(--ink);text-decoration:none;font-weight:600}
+#cartBtn{background:var(--ink);color:var(--bg)}
+#cartBtn b{background:var(--r);color:#fff;border-radius:99px;padding:1px 8px;margin-inline-start:6px;font-size:14px}
+.hero{background:var(--g);color:#fff}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:48px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px;font-weight:800}
+.hero p{font-size:18px;margin:0 0 24px;max-width:32em}
+.hero .btn{background:#fff;color:var(--gd);display:inline-flex;align-items:center;text-decoration:none;border-radius:10px;min-height:48px;padding:0 22px;font-weight:800}
+.hero svg{width:100%;height:auto}
+.flag{height:6px;background:linear-gradient(90deg,var(--g) 0 33.3%,#fff 33.3% 66.6%,var(--r) 66.6%)}
+.usp{border-bottom:1px solid var(--line)}
+.usp .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:22px}
+.usp b{display:block}.usp span{color:var(--mut);font-size:15px}
+#shop{padding-block:44px}
+h2{font-size:34px;line-height:1.1;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 20px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px}
+.tabs button{flex:none;background:var(--pan);color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .pic{background:var(--pan);aspect-ratio:4/3;display:grid;place-items:center}
+.card .pic svg{width:70%;height:auto}
+.card .b{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:19px;line-height:1.25}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.tag{align-self:start;background:var(--r);color:#fff;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px}
+.price{font-size:22px;font-weight:800;margin-top:auto}
+.price small{font-size:14px;color:var(--mut);font-weight:400}
+.card label{font-size:14px;color:var(--mut)}
+.card input,.card select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px}
+.row input{width:76px;flex:none}
+.add{background:var(--g);color:#fff;flex:1}
+.add.ok{background:var(--gd)}
+.b2b{background:var(--ink);color:var(--bg)}
+.b2b .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;padding-block:48px;align-items:center}
+.b2b p{color:inherit;opacity:.85;font-size:17px}
+.tiers{display:grid;gap:10px}
+.tiers div{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding-bottom:10px}
+.tiers strong{font-size:24px;color:#4ad07f}
+.how{padding-block:44px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:20px}
+.steps div{border-top:4px solid var(--g);padding-top:12px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}.steps span{color:var(--mut);font-size:15px}
+.faq{background:var(--pan);padding-block:44px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:600;cursor:pointer;font-size:17px}
+details p{margin:8px 0 0;color:var(--mut)}
+footer{padding:28px 0;color:var(--mut);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.drawer{position:fixed;inset:0;z-index:10;display:none}
+.drawer.open{display:block}
+.shade{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.panel{position:absolute;inset-block:0;inset-inline-end:0;width:min(440px,100%);background:var(--bg);display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.ph h2{font-size:24px;margin:0}
+.x{background:var(--pan);color:var(--ink);width:44px;padding:0;font-size:22px}
+.pb{flex:1;overflow-y:auto;padding:16px 20px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.it small{color:var(--mut);grid-column:1}
+.it .q{display:flex;gap:6px;align-items:center}
+.it .q button{min-height:36px;width:36px;padding:0;background:var(--pan);color:var(--ink)}
+.empty{color:var(--mut);text-align:center;padding:40px 0}
+.pf{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.tot{display:flex;justify-content:space-between;font-size:18px}
+.tot b{font-size:22px}
+.pf input,.pf textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink)}
+.go{background:var(--g);color:#fff;min-height:50px}
+.note{font-size:13px;color:var(--mut);margin:0}
+pre{white-space:pre-wrap;background:var(--pan);padding:12px;border-radius:8px;font-size:14px;max-height:220px;overflow:auto;margin:0}
+@media(max-width:820px){.hero .w,.b2b .w{grid-template-columns:1fr}.hero svg{max-width:420px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.top nav{display:none}#cartBtn{margin-inline-start:auto}}
+@media(max-width:560px){.usp .w{grid-template-columns:1fr;gap:10px}.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+ <a class="logo" href="#"><i></i>Strato</a>
+ <nav><a href="#shop">Negozio</a><a href="#locali">Per i locali</a><a href="#come">Come funziona</a><a href="#faq">Domande</a></nav>
+ <button id="cartBtn" aria-label="Apri il carrello">Carrello<b id="cnt">0</b></button>
+</div></header>
+
+<section class="hero"><div class="w">
+ <div>
+  <h1>Oggetti stampati in 3D, fatti su misura per te</h1>
+  <p>Espositori NFC per il tuo locale, lampade di design, regali con il tuo nome, accessori per il caffè e per la Vespa. Stampati a strati, uno per uno.</p>
+  <a class="btn" href="#shop">Scopri i prodotti</a>
+ </div>
+ <svg viewBox="0 0 420 300" role="img" aria-label="Stampante 3D che stampa una lampada">
+  <rect x="50" y="16" width="320" height="270" rx="16" fill="#005c2e"/>
+  <rect x="70" y="36" width="280" height="210" rx="8" fill="#0b8a49"/>
+  <rect x="80" y="58" width="260" height="10" rx="5" fill="#dbe9e0"/>
+  <rect x="186" y="50" width="48" height="36" rx="7" fill="#fff"/><path d="M203 86h14l-7 14z" fill="#d5232c"/>
+  <path d="M168 232c-6-44 12-76 22-104h40c10 28 28 60 22 104z" fill="#fff"/>
+  <g stroke="#cfdcd3" stroke-width="2.5"><path d="M168 218h84M167 204h86M168 190h84M170 176h80M174 162h72M179 148h62M184 134h52"/></g>
+  <rect x="120" y="232" width="180" height="10" rx="3" fill="#dbe9e0"/>
+  <rect x="70" y="258" width="44" height="14" rx="4" fill="#fff" opacity=".85"/><circle cx="334" cy="265" r="7" fill="#d5232c"/>
+ </svg>
+</div></section>
+<div class="flag"></div>
+<div class="usp"><div class="w">
+ <div><b>Personalizzati</b><span>Nome, logo o testo su quasi ogni prodotto</span></div>
+ <div><b>Prodotti in Italia</b><span>Stampati a mano in piccoli lotti</span></div>
+ <div><b>Prezzi per quantità</b><span>Sconti per bar, ristoranti e B&amp;B</span></div>
+</div></div>
+
+<main id="shop" class="w">
+ <h2>Negozio</h2>
+ <p class="sub">Scegli una categoria, aggiungi la tua personalizzazione e metti nel carrello.</p>
+ <div class="tabs" id="tabs" role="group" aria-label="Categorie"></div>
+ <div class="grid" id="grid"></div>
+</main>
+
+<section class="b2b" id="locali"><div class="w">
+ <div>
+  <h2>Per bar, ristoranti e B&amp;B</h2>
+  <p>Un tocco del telefono sull'espositore e il cliente arriva alla tua pagina di recensioni Google, al menù o al tuo Instagram. Con il tuo logo stampato sopra.</p>
+ </div>
+ <div class="tiers" id="tiers"></div>
+</div></section>
+
+<section class="how w" id="come">
+ <h2>Come funziona</h2>
+ <div class="steps">
+  <div><b>Scegli</b><span>Aggiungi i prodotti al carrello con il testo o il colore che vuoi.</span></div>
+  <div><b>Conferma</b><span>Ti scriviamo per confermare dettagli, file del logo e prezzo finale.</span></div>
+  <div><b>Stampiamo</b><span>Produzione in pochi giorni lavorativi, a seconda della quantità.</span></div>
+  <div><b>Spediamo</b><span>Spedizione in tutta Italia con numero di tracciamento.</span></div>
+ </div>
+</section>
+
+<section class="faq" id="faq"><div class="w">
+ <h2>Domande frequenti</h2>
+ <details><summary>Di che materiale sono gli oggetti?</summary><p>PLA per l'arredo e i regali, PETG o ASA per gli oggetti da esterno come i supporti per bici e Vespa, perché resistono a sole e calore.</p></details>
+ <details><summary>Gli accessori per il caffè vanno a contatto con il caffè?</summary><p>No. Realizziamo solo supporti e organizer che non toccano il caffè o il cibo.</p></details>
+ <details><summary>Posso mandare il mio logo?</summary><p>Sì. Dopo l'ordine ti chiediamo il logo in formato vettoriale (SVG o PDF) o un'immagine ben definita.</p></details>
+ <details><summary>Stampate ricambi su richiesta?</summary><p>Sì, per bici, Vespa e moto, anche pezzi fuori produzione. Mandaci foto e misure del pezzo. Non stampiamo loghi di marchi registrati.</p></details>
+</div></section>
+
+<footer><div class="w"><span>© Strato · Oggetti stampati in 3D</span><span>Contatti: email ____ · WhatsApp ____</span></div></footer>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+ <div class="shade" id="shade"></div>
+ <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="ct">
+  <div class="ph"><h2 id="ct">Carrello</h2><button class="x" id="close" aria-label="Chiudi">×</button></div>
+  <div class="pb" id="items"></div>
+  <form class="pf" id="form">
+   <div class="tot"><span>Totale</span><b id="tot">0 €</b></div>
+   <input id="nm" placeholder="Nome e cognome" required autocomplete="name">
+   <input id="ct2" placeholder="Email o telefono" required>
+   <textarea id="msg" rows="2" placeholder="Note (facoltativo)"></textarea>
+   <button class="go" type="submit">Prepara l'ordine</button>
+   <div id="out" hidden><pre id="sum"></pre><button type="button" id="copy" class="x" style="width:auto;padding:0 16px;margin-top:8px">Copia il riepilogo</button></div>
+   <p class="note">Il pagamento online non è ancora attivo: copia il riepilogo e mandacelo via email o WhatsApp. Spedizione calcolata a parte.</p>
+  </form>
+ </aside>
+</div>
+
+<script>
+{
+const C=[['all','Tutti'],['locali','Per i locali'],['casa','Casa e design'],['regali','Regali'],['caffe','Caffè'],['moto','Bici e Vespa']];
+const S={
+nfc:'<rect x="40" y="20" width="80" height="110" rx="10" fill="#007a3d"/><rect x="52" y="34" width="56" height="56" rx="4" fill="#fff"/><g fill="#151515"><rect x="58" y="40" width="14" height="14"/><rect x="88" y="40" width="14" height="14"/><rect x="58" y="70" width="14" height="14"/><rect x="78" y="62" width="8" height="8"/><rect x="92" y="76" width="8" height="8"/></g><path d="M62 106q18-12 36 0" stroke="#fff" stroke-width="4" fill="none"/><path d="M68 116q12-8 24 0" stroke="#fff" stroke-width="4" fill="none"/><rect x="30" y="128" width="100" height="10" rx="4" fill="#005c2e"/>',
+lamp:'<path d="M80 20 40 90h80z" fill="#fff" stroke="#c9d6cd" stroke-width="2"/><g stroke="#c9d6cd" stroke-width="2"><path d="M51 70h58M62 50h36M72 34h16"/></g><circle cx="80" cy="92" r="9" fill="#ffd46b"/><rect x="77" y="96" width="6" height="34" fill="#151515"/><rect x="56" y="128" width="48" height="10" rx="4" fill="#151515"/>',
+vase:'<path d="M58 30h44c-4 20 14 40 14 70s-14 38-36 38-36-8-36-38 18-50 14-70z" fill="#d5232c"/><g stroke="#a81a22" stroke-width="2"><path d="M48 70h64M45 90h70M46 110h68M52 50h56"/></g>',
+orn:'<path d="M80 18v18" stroke="#151515" stroke-width="3"/><rect x="72" y="32" width="16" height="10" rx="2" fill="#c9a227"/><circle cx="80" cy="88" r="46" fill="#d5232c"/><text x="80" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Figtree,sans-serif">Giulia</text>',
+key:'<circle cx="38" cy="78" r="16" fill="none" stroke="#151515" stroke-width="5"/><rect x="50" y="62" width="96" height="32" rx="8" fill="#007a3d"/><text x="98" y="84" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" font-family="Figtree,sans-serif">MARCO</text>',
+flexi:'<g fill="#007a3d"><ellipse cx="80" cy="84" rx="24" ry="40"/><rect x="56" y="54" width="48" height="10" fill="#005c2e"/><rect x="56" y="72" width="48" height="10" fill="#005c2e"/><rect x="56" y="90" width="48" height="10" fill="#005c2e"/><rect x="56" y="108" width="48" height="10" fill="#005c2e"/><circle cx="80" cy="38" r="18"/></g><circle cx="73" cy="35" r="3" fill="#fff"/><circle cx="87" cy="35" r="3" fill="#fff"/><path d="M80 120v20" stroke="#007a3d" stroke-width="8"/>',
+caps:'<rect x="30" y="60" width="100" height="70" rx="8" fill="#151515"/><g fill="#c9a227"><circle cx="52" cy="82" r="10"/><circle cx="80" cy="82" r="10"/><circle cx="108" cy="82" r="10"/><circle cx="52" cy="110" r="10" fill="#d5232c"/><circle cx="80" cy="110" r="10" fill="#007a3d"/><circle cx="108" cy="110" r="10"/></g>',
+tamp:'<rect x="30" y="100" width="100" height="30" rx="8" fill="#007a3d"/><ellipse cx="80" cy="100" rx="30" ry="8" fill="#005c2e"/><rect x="68" y="50" width="24" height="44" rx="10" fill="#6b4a2b"/><rect x="60" y="88" width="40" height="10" rx="3" fill="#b9b9b9"/>',
+mount:'<rect x="34" y="96" width="92" height="12" rx="6" fill="#151515"/><rect x="66" y="70" width="28" height="30" rx="4" fill="#007a3d"/><rect x="50" y="22" width="60" height="56" rx="8" fill="#151515"/><rect x="56" y="28" width="48" height="40" rx="4" fill="#7fb9d8"/>',
+part:'<path d="M40 110 60 40h40l20 70z" fill="#a9b4ae"/><circle cx="80" cy="80" r="14" fill="var(--pan)"/><rect x="34" y="108" width="92" height="12" rx="4" fill="#7c8781"/>'
+};
+const P=[
+{id:'nfc',c:'locali',n:'Espositore NFC + QR per recensioni',d:'Un tocco del telefono porta alla tua pagina Google, al menù o a Instagram.',p:19,u:'cad.',pers:'Nome del locale o link',tag:'Più venduto',i:'nfc'},
+{id:'nfc-logo',c:'locali',n:'Espositore NFC con logo in rilievo',d:'Il tuo logo stampato a due colori, chip NFC incluso.',p:27,u:'cad.',pers:'Nome del locale',i:'nfc'},
+{id:'lamp',c:'casa',n:'Lampada a spirale',d:'Paralume stampato a strati, base e cavo inclusi.',p:69,pers:'',opt:['Bianco opaco','Effetto marmo','Nero'],i:'lamp'},
+{id:'vase',c:'casa',n:'Vaso a strati',d:'Vaso decorativo dalle linee morbide. Solo per fiori secchi.',p:39,pers:'',opt:['Rosso','Bianco opaco','Effetto marmo'],i:'vase'},
+{id:'orn',c:'regali',n:'Pallina di Natale con nome',d:'Il nome che vuoi, in rilievo.',p:9,pers:'Nome',tag:'Natale',i:'orn'},
+{id:'key',c:'regali',n:'Portachiavi con nome',d:'Leggero e resistente, in tanti colori.',p:7,pers:'Nome',i:'key'},
+{id:'flexi',c:'regali',n:'Animale snodato',d:'Un pezzo unico con le articolazioni mobili, stampato già montato.',p:14,pers:'',opt:['Verde','Rosso','Bianco'],i:'flexi'},
+{id:'caps',c:'caffe',n:'Porta capsule',d:'Ordina le capsule per gusto, sul piano della cucina.',p:22,pers:'',opt:['Nero','Bianco','Verde'],i:'caps'},
+{id:'tamp',c:'caffe',n:'Base per tamper e portafiltro',d:'Tiene in ordine il tuo angolo espresso.',p:18,pers:'',opt:['Nero','Verde','Bianco'],i:'tamp'},
+{id:'mount',c:'moto',n:'Supporto telefono o GPS',d:'In ASA, resiste al sole. Per manubrio di bici, Vespa o moto.',p:24,pers:'Diametro manubrio (mm)',i:'mount'},
+{id:'part',c:'moto',n:'Ricambio su richiesta',d:'Pezzi fuori produzione stampati da foto e misure. Prezzo da confermare.',p:35,u:'da',pers:'Modello e descrizione del pezzo',i:'part'}
+];
+const T=[['1–9 espositori','19 € cad.'],['10–19 espositori','16 € cad.'],['20 o più','14 € cad.']];
+const eur=n=>n.toLocaleString('it-IT',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
+const $=id=>document.getElementById(id);
+let cat='all',cart=[];
+try{cart=JSON.parse(localStorage.getItem('strato-cart'))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('strato-cart',JSON.stringify(cart))}catch(e){}};
+$('tiers').innerHTML=T.map(t=>`<div><span>${t[0]}</span><strong>${t[1]}</strong></div>`).join('');
+const tabs=()=>{$('tabs').innerHTML=C.map(c=>`<button data-c="${c[0]}" aria-pressed="${c[0]==cat}">${c[1]}</button>`).join('')};
+const grid=()=>{$('grid').innerHTML=P.filter(p=>cat=='all'||p.c==cat).map(p=>`<article class="card">
+ <div class="pic"><svg viewBox="0 0 160 150" aria-hidden="true">${S[p.i]}</svg></div>
+ <div class="b">${p.tag?`<span class="tag">${p.tag}</span>`:''}<h3>${p.n}</h3><p>${p.d}</p>
+ <div class="price">${p.u=='da'?'<small>da </small>':''}${eur(p.p)}${p.u=='cad.'?' <small>cad.</small>':''}</div>
+ ${p.pers?`<label for="t-${p.id}">${p.pers}</label><input id="t-${p.id}" maxlength="60">`:''}
+ ${p.opt?`<label for="o-${p.id}">Colore</label><select id="o-${p.id}">${p.opt.map(o=>`<option>${o}</option>`).join('')}</select>`:''}
+ <div class="row"><input id="q-${p.id}" type="number" min="1" value="1" aria-label="Quantità"><button class="add" data-id="${p.id}">Aggiungi</button></div>
+ </div></article>`).join('')};
+const unit=(p,q)=>p.c=='locali'&&p.id=='nfc'?(q>=20?14:q>=10?16:19):p.p;
+const qtyOf=id=>cart.filter(x=>x.id==id).reduce((a,x)=>a+x.q,0);
+const render=()=>{
+ $('cnt').textContent=cart.reduce((a,x)=>a+x.q,0);
+ let tot=0;
+ $('items').innerHTML=cart.length?cart.map((x,k)=>{const p=P.find(y=>y.id==x.id);const u=unit(p,qtyOf(p.id));tot+=u*x.q;
+  return `<div class="it"><b>${p.n}</b><span>${eur(u*x.q)}</span><small>${[x.t,x.o].filter(Boolean).map(esc).join(' · ')||'&nbsp;'}</small>
+  <div class="q"><button data-k="${k}" data-d="-1" aria-label="Meno">−</button><span>${x.q}</span><button data-k="${k}" data-d="1" aria-label="Più">+</button></div></div>`}).join(''):'<p class="empty">Il carrello è vuoto.</p>';
+ $('tot').textContent=eur(tot);save();return tot;
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const open=v=>{$('drawer').classList.toggle('open',v);$('drawer').setAttribute('aria-hidden',!v);if(v)$('close').focus()};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;tabs();grid()};
+$('grid').onclick=e=>{const b=e.target.closest('.add');if(!b)return;const id=b.dataset.id;
+ const t=$('t-'+id)?.value.trim()||'',o=$('o-'+id)?.value||'',q=Math.max(1,parseInt($('q-'+id).value)||1);
+ const ex=cart.find(x=>x.id==id&&x.t==t&&x.o==o);ex?ex.q+=q:cart.push({id,t,o,q});render();
+ b.textContent='Aggiunto ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Aggiungi';b.classList.remove('ok')},1400)};
+$('items').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const x=cart[+b.dataset.k];x.q+=+b.dataset.d;if(x.q<1)cart.splice(+b.dataset.k,1);render()};
+$('cartBtn').onclick=()=>open(true);$('close').onclick=$('shade').onclick=()=>open(false);
+document.addEventListener('keydown',e=>{if(e.key=='Escape')open(false)});
+$('form').onsubmit=e=>{e.preventDefault();if(!cart.length){$('items').innerHTML='<p class="empty">Aggiungi almeno un prodotto.</p>';return}
+ const tot=render();
+ const lines=cart.map(x=>{const p=P.find(y=>y.id==x.id);return `- ${x.q} × ${p.n}${x.t?' — '+x.t:''}${x.o?' ('+x.o+')':''}: ${eur(unit(p,qtyOf(p.id))*x.q)}`});
+ $('sum').textContent=`Ordine Strato\n${lines.join('\n')}\nTotale: ${eur(tot)} + spedizione\n\nNome: ${$('nm').value}\nContatto: ${$('ct2').value}${$('msg').value?'\nNote: '+$('msg').value:''}`;
+ $('out').hidden=false};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('sum').textContent);$('copy').textContent='Copiato ✓'}catch(e){$('copy').textContent='Seleziona e copia il testo'}};
+tabs();grid();render();
+}
+</script>
+</body>
+</html>
